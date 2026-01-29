@@ -30,10 +30,11 @@ class OpenAIProvider(AIProvider):
         Returns:
             str: OpenAI model name
         """
+        # Allow custom models via environment variables
         model_map = {
-            "mini": "gpt-4o-mini",
-            "standard": "gpt-4o",
-            "advanced": "gpt-4.1"
+            "mini": os.getenv("OPENAI_MINI_MODEL", "gpt-4o-mini"),
+            "standard": os.getenv("OPENAI_STANDARD_MODEL", "gpt-4o"),
+            "advanced": os.getenv("OPENAI_ADVANCED_MODEL", "o1")
         }
         return model_map.get(model_preference, "gpt-4o-mini")
 
@@ -55,12 +56,13 @@ class GeminiProvider(AIProvider):
         Returns:
             str: Gemini model name
         """
+        # Allow custom models via environment variables
         model_map = {
-            "mini": "gemini-2.0-flash-exp",
-            "standard": "gemini-2.0-flash-exp",
-            "advanced": "gemini-exp-1206"
+            "mini": os.getenv("GEMINI_MINI_MODEL", "gemini-2.0-flash"),
+            "standard": os.getenv("GEMINI_STANDARD_MODEL", "gemini-2.0-flash"),
+            "advanced": os.getenv("GEMINI_ADVANCED_MODEL", "gemini-1.5-pro")
         }
-        return model_map.get(model_preference, "gemini-2.0-flash-exp")
+        return model_map.get(model_preference, "gemini-2.0-flash")
 
 def get_ai_provider() -> tuple[str, AIProvider]:
     """
@@ -101,9 +103,19 @@ def get_model_for_agent(model_preference: str = "mini") -> str:
         model_preference: One of 'mini', 'standard', 'advanced'
     
     Returns:
-        str: Model name for the active provider
+        str: Model name with provider prefix for the agents library
+        - For Gemini: 'litellm/gemini/model-name'
+        - For OpenAI: 'openai/model-name'
     """
     provider_name, provider = get_ai_provider()
     model_name = provider.get_model_name(model_preference)
+    
+    # Add provider prefix for the agents library
+    # Gemini models need to go through LiteLLM
+    if provider_name == "gemini":
+        full_model_name = f"litellm/gemini/{model_name}"
+    else:  # openai
+        full_model_name = f"openai/{model_name}"
+    
     print(f"Using {provider_name} with model: {model_name}")
-    return model_name
+    return full_model_name

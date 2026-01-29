@@ -11,3 +11,4 @@ yfinance
 pydantic
 google-generativeai
 requests
+litellm

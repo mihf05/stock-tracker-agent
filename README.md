@@ -4,6 +4,14 @@ An AI-powered agent that tracks selected stock prices, analyzes market news when
 
 ![Stock Tracker Agent Diagram](docs/example.jpg)
 
+## 🏗️ Architecture
+
+![Multi-Provider Architecture](docs/architecture.png)
+
+The Stock Tracker Agent now supports **multiple AI and SMS providers** with automatic detection and routing:
+- **AI**: OpenAI or Google Gemini (auto-detected)
+- **SMS**: Twilio (international) or Bulk SMS BD (Bangladesh) - auto-routed by phone number
+
 ---
 
 ## 🎯 Use Case

@@ -13,3 +13,5 @@ env/
 ENV/
 
 __pycache__
+
+/.idea
